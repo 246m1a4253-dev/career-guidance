@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Guidance Program</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="college.logo.bvc.png">
+</head>
+<body>
+
+  <!-- ================= AUTH VIEW ================= -->
+  <section id="view-auth" class="view-section active">
+    <div class="auth-container">
+      <div class="auth-card glass-panel">
+        
+        <div class="auth-header">
+          <div class="auth-logo">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+              <defs>
+                <linearGradient id="headerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a855f7" />
+                  <stop offset="100%" stop-color="#ec4899" />
+                </linearGradient>
+              </defs>
+              <polygon points="50,15 90,32 50,49 10,32" fill="url(#headerLogoGrad)" />
+              <path d="M28,40 L28,58 C28,68 72,68 72,58 L72,40 C72,40 50,48 28,40 Z" fill="url(#headerLogoGrad)" />
+              <circle cx="18" cy="62" r="4" fill="#ec4899" />
+            </svg>
+          </div>
+          <h2>Career Guidance</h2>
+          <p>Chart your path to a brighter future</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tab-signin-btn">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="tab-signup-btn">Sign Up</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="form-signin" class="auth-form active" autocomplete="on">
+          <div class="form-group">
+            <label for="signin-username">Username</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" id="signin-username" placeholder="Enter username" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signin-password">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔑</span>
+              <input type="password" id="signin-password" placeholder="Enter password" required autocomplete="current-password">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Sign In</button>
+          
+          <div class="admin-portal-entry">
+            <a href="#" id="link-admin-portal" class="admin-portal-link">Admin Portal 🔒</a>
+          </div>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="form-signup" class="auth-form" autocomplete="on">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="signup-username">Username</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input type="text" id="signup-username" placeholder="Username" required autocomplete="username">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔑</span>
+                <input type="password" id="signup-password" placeholder="Password" required autocomplete="new-password">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email">Email (Gmail)</label>
+            <div class="input-wrapper">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="signup-email" placeholder="example@gmail.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="signup-country">Country</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🌐</span>
+                <select id="signup-country" required>
+                  <option value="" disabled selected>Select</option>
+                  <option value="India">India</option>
+                  <option value="USA">USA</option>
+                  <option value="UK">UK</option>
+                  <option value="Australia">Australia</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signup-state">State</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🏛️</span>
+                <select id="signup-state" required>
+                  <option value="" disabled selected>Select</option>
+                  <!-- Dynamically populated, fallback default -->
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="signup-district">District</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🗺️</span>
+                <input type="text" id="signup-district" placeholder="District" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signup-mandal">Mandal</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🏡</span>
+                <input type="text" id="signup-mandal" placeholder="Mandal" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-village">Village</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📍</span>
+              <input type="text" id="signup-village" placeholder="Village / Area details" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Send OTP & Register</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN AUTH VIEW ================= -->
+  <section id="view-admin-login" class="view-section">
+    <div class="auth-container">
+      <div class="auth-card glass-panel admin-card">
+        
+        <div class="auth-header">
+          <div class="auth-logo admin-logo">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+              <defs>
+                <linearGradient id="adminLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00f2fe" />
+                  <stop offset="100%" stop-color="#4facfe" />
+                </linearGradient>
+              </defs>
+              <polygon points="50,15 90,32 50,49 10,32" fill="url(#adminLogoGrad)" />
+              <path d="M28,40 L28,58 C28,68 72,68 72,58 L72,40 C72,40 50,48 28,40 Z" fill="url(#adminLogoGrad)" />
+              <circle cx="18" cy="62" r="4" fill="#00f2fe" />
+            </svg>
+          </div>
+          <h2>Admin Control Center</h2>
+          <p>Authorized personnel access only</p>
+        </div>
+
+        <!-- Admin Sign In Form -->
+        <form id="form-admin-signin" class="auth-form active" autocomplete="on">
+          <div class="form-group">
+            <label for="admin-username">Admin Username</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" id="admin-username" placeholder="Enter admin username" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="admin-password">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔑</span>
+              <input type="password" id="admin-password" placeholder="Enter password" required autocomplete="current-password">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary admin-btn">Access Dashboard</button>
+          
+          <div class="admin-portal-entry">
+            <a href="#" id="link-student-portal" class="admin-portal-link">Back to Student Login</a>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOME VIEW ================= -->
+  <section id="view-home" class="view-section">
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="college.logo.bvc.png" alt="College Logo" class="header-logo">
+        <h1 class="app-title">Career Guidance Program</h1>
+      </div>
+      <div class="profile-trigger" id="profile-trigger-btn">
+        <div class="profile-avatar" id="avatar-initial">S</div>
+        <span id="user-display-name">Student</span>
+      </div>
+    </header>
+
+    <div class="dashboard-content">
+      <div class="dashboard-intro">
+        <h2>Welcome to Your Career Blueprint</h2>
+        <p>Select your educational checkpoint below to explore tailored academic tracks, skills, and direct employment options.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- After SSC Card -->
+        <div class="choice-card glass-panel ssc" id="card-ssc">
+          <div class="choice-icon">🎓</div>
+          <h3>After SSC</h3>
+          <p>Explore technical paths (polytechnic/diplomas, ITI), non-technical academic paths (MPC, BiPC, CEC), and direct jobs or defense opportunities right after 10th standard.</p>
+          <button class="choice-btn">Explore Pathways</button>
+        </div>
+
+        <!-- After Intermediate Card -->
+        <div class="choice-card glass-panel intermediate" id="card-inter">
+          <div class="choice-icon">🚀</div>
+          <h3>After Intermediate</h3>
+          <p>Discover engineering, medicine, degree courses, professional certifications, civil services, and exciting high-growth job opportunities after 12th standard.</p>
+          <button class="choice-btn">Explore Pathways</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- College Bottom Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <img src="college.logo.bvc.png" alt="College Logo" class="footer-logo">
+        <div class="footer-text">
+          <span class="college-name" id="display-college-name">BVC Engineering College</span>
+          <span class="college-tag">CSSP Career Guidance Initiative &copy; 2026</span>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= PATHWAYS VIEW ================= -->
+  <section id="view-details" class="view-section">
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="college.logo.bvc.png" alt="College Logo" class="header-logo">
+        <h1 class="app-title">Career Guidance Program</h1>
+      </div>
+      <div class="profile-trigger" id="detail-profile-trigger-btn">
+        <div class="profile-avatar" id="detail-avatar-initial">S</div>
+        <span id="detail-user-display-name">Student</span>
+      </div>
+    </header>
+
+    <div class="detail-container">
+      <div class="detail-header">
+        <button class="back-btn" id="detail-back-btn">⬅</button>
+        <div class="detail-title-group">
+          <h2 id="pathway-title">After SSC Pathways</h2>
+          <p id="pathway-subtitle">Your comprehensive career options handbook</p>
+        </div>
+      </div>
+
+      <!-- Pathway Category Tabs -->
+      <div class="pathway-tabs-bar">
+        <button class="pathway-tab-btn active" id="tab-tech-btn">Technical Pathways</button>
+        <button class="pathway-tab-btn" id="tab-nontech-btn">Non-Technical Pathways</button>
+        <button class="pathway-tab-btn" id="tab-jobs-btn">Job Opportunities</button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="pathway-tab-content">
+        <!-- Technical Section -->
+        <div class="detail-content-section active" id="content-tech">
+          <div class="pathway-grid" id="grid-technical-content">
+            <!-- Dynamic Injection or Static fallback -->
+          </div>
+        </div>
+
+        <!-- Non-Technical Section -->
+        <div class="detail-content-section" id="content-nontech">
+          <div class="pathway-grid" id="grid-nontechnical-content">
+            <!-- Dynamic Injection or Static fallback -->
+          </div>
+        </div>
+
+        <!-- Job Opportunities Section -->
+        <div class="detail-content-section" id="content-jobs">
+          <div class="pathway-grid" id="grid-jobs-content">
+            <!-- Dynamic Injection or Static fallback -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer for Details Page -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <img src="college.logo.bvc.png" alt="College Logo" class="footer-logo">
+        <div class="footer-text">
+          <span class="college-name">BVC Engineering College</span>
+          <span class="college-tag">CSSP Career Guidance Initiative &copy; 2026</span>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= ADMIN DASHBOARD VIEW ================= -->
+  <section id="view-admin-dashboard" class="view-section">
+    <header class="app-header admin-header">
+      <div class="header-brand">
+        <img src="college.logo.bvc.png" alt="College Logo" class="header-logo">
+        <h1 class="app-title admin-title">Admin Dashboard</h1>
+      </div>
+      <div class="admin-profile-info">
+        <span class="admin-badge">Admin Mode</span>
+        <button class="btn-danger" id="admin-logout-btn" style="padding: 8px 16px; font-size: 0.9rem; flex: none;">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="dashboard-content">
+      <div class="dashboard-intro">
+        <h2>User Account Directory</h2>
+        <p>Monitor registration logs, modify profile details, or terminate accounts.</p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="admin-stats-grid">
+        <div class="stats-card glass-panel">
+          <div class="stats-icon">👥</div>
+          <div class="stats-info">
+            <h3 id="stat-total-users">0</h3>
+            <p>Total Registered</p>
+          </div>
+        </div>
+        <div class="stats-card glass-panel">
+          <div class="stats-icon">🗺️</div>
+          <div class="stats-info">
+            <h3 id="stat-total-locations">0</h3>
+            <p>Active Mandals / Villages</p>
+          </div>
+        </div>
+        <div class="stats-card glass-panel">
+          <div class="stats-icon">🛡️</div>
+          <div class="stats-info">
+            <h3 id="stat-total-admins">1</h3>
+            <p>System Administrators</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Panel -->
+      <div class="admin-controls glass-panel">
+        <div class="control-group search-group">
+          <span class="control-icon">🔍</span>
+          <input type="text" id="admin-search-input" placeholder="Search by username, email, or village...">
+        </div>
+        <div class="control-group filter-group">
+          <span class="control-icon">🏛️</span>
+          <select id="admin-filter-state">
+            <option value="">All States</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Telangana">Telangana</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Directory Table -->
+      <div class="table-container glass-panel">
+        <table class="admin-table" id="users-table">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Country</th>
+              <th>State</th>
+              <th>District</th>
+              <th>Mandal</th>
+              <th>Village</th>
+              <th>Role</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-table-body">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+        
+        <div id="no-users-msg" class="no-data-msg" style="display: none;">
+          No matching user accounts found.
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <div class="footer-content">
+        <img src="college.logo.bvc.png" alt="College Logo" class="footer-logo">
+        <div class="footer-text">
+          <span class="college-name">BVC Engineering College</span>
+          <span class="college-tag">CSSP Admin Management Initiative &copy; 2026</span>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= SIMULATED GMAIL OTP NOTIFICATION ================= -->
+  <div class="otp-notification" id="gmail-otp-notif">
+    <div class="otp-gmail-icon">M</div>
+    <div class="otp-notif-content">
+      <h4>Gmail: OTP Verification Code</h4>
+      <p>Hi Student! Your Career Guidance registration verification code is:</p>
+      <div class="otp-notif-code" id="gmail-otp-display">000000</div>
+    </div>
+  </div>
+
+  <!-- ================= OTP MODAL OVERLAY ================= -->
+  <div class="modal-overlay" id="modal-otp">
+    <div class="modal-box glass-panel">
+      <h3>Enter Verification Code</h3>
+      <p>We've sent a 6-digit OTP code to your Gmail address <strong id="otp-target-email">student@gmail.com</strong>. Please check your email inbox and enter it below.</p>
+      
+      <div class="otp-inputs">
+        <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+        <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+        <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+        <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+        <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+        <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+      </div>
+
+      <div class="otp-timer">
+        Code expires in: <span id="otp-timer-seconds">60</span> seconds
+      </div>
+
+      <button type="button" class="btn-primary" style="width: 100%" id="otp-verify-submit">Verify & Register</button>
+      <button type="button" class="btn-secondary" style="width: 100%; margin-top: 10px;" id="otp-cancel-btn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ================= PROFILE MODAL OVERLAY ================= -->
+  <div class="modal-overlay" id="modal-profile">
+    <div class="profile-modal-box glass-panel">
+      <button type="button" class="close-modal-x" id="profile-close-btn">&times;</button>
+      
+      <div class="profile-modal-header">
+        <div class="profile-modal-avatar" id="profile-large-avatar">S</div>
+        <h3 id="profile-name">Student Name</h3>
+        <p id="profile-email-disp">student@gmail.com</p>
+      </div>
+
+      <div class="profile-details-grid">
+        <div class="profile-detail-item">
+          <span class="label">Username</span>
+          <span class="value" id="profile-val-username">student123</span>
+        </div>
+        <div class="profile-detail-item">
+          <span class="label">Country</span>
+          <span class="value" id="profile-val-country">India</span>
+        </div>
+        <div class="profile-detail-item">
+          <span class="label">State</span>
+          <span class="value" id="profile-val-state">Andhra Pradesh</span>
+        </div>
+        <div class="profile-detail-item">
+          <span class="label">District</span>
+          <span class="value" id="profile-val-district">Chittoor</span>
+        </div>
+        <div class="profile-detail-item">
+          <span class="label">Mandal</span>
+          <span class="value" id="profile-val-mandal">Tirupati</span>
+        </div>
+        <div class="profile-detail-item">
+          <span class="label">Village</span>
+          <span class="value" id="profile-val-village">Bairagipatteda</span>
+        </div>
+      </div>
+
+      <div class="profile-modal-footer">
+        <button type="button" class="btn-secondary" id="profile-edit-btn">Edit Info</button>
+        <button type="button" class="btn-danger" id="profile-logout-btn">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROFILE EDIT MODAL OVERLAY ================= -->
+  <div class="modal-overlay" id="modal-profile-edit">
+    <div class="modal-box glass-panel" style="text-align: left; max-width: 500px;">
+      <h3 style="text-align: center; margin-bottom: 20px;">Edit Profile Information</h3>
+      
+      <form id="form-edit-profile">
+        <div class="form-row-2" style="margin-bottom: 15px;">
+          <div class="form-group">
+            <label for="edit-email">Email</label>
+            <div class="input-wrapper">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="edit-email" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edit-country">Country</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🌐</span>
+              <input type="text" id="edit-country" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2" style="margin-bottom: 15px;">
+          <div class="form-group">
+            <label for="edit-state">State</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🏛️</span>
+              <input type="text" id="edit-state" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edit-district">District</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🗺️</span>
+              <input type="text" id="edit-district" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2" style="margin-bottom: 20px;">
+          <div class="form-group">
+            <label for="edit-mandal">Mandal</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🏡</span>
+              <input type="text" id="edit-mandal" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edit-village">Village</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📍</span>
+              <input type="text" id="edit-village" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-modal-footer">
+          <button type="submit" class="btn-primary" id="edit-profile-save">Save Changes</button>
+          <button type="button" class="btn-secondary" id="edit-profile-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN EDIT USER MODAL OVERLAY ================= -->
+  <div class="modal-overlay" id="modal-admin-edit-user">
+    <div class="modal-box glass-panel" style="text-align: left; max-width: 500px;">
+      <h3 style="text-align: center; margin-bottom: 20px;">Edit User Account</h3>
+      
+      <form id="form-admin-edit-user">
+        <input type="hidden" id="admin-edit-username-hidden">
+        
+        <div class="form-group" style="margin-bottom: 15px;">
+          <label>Username</label>
+          <div class="input-wrapper">
+            <span class="input-icon">👤</span>
+            <input type="text" id="admin-edit-username-display" disabled style="opacity: 0.6; cursor: not-allowed;">
+          </div>
+        </div>
+
+        <div class="form-row-2" style="margin-bottom: 15px;">
+          <div class="form-group">
+            <label for="admin-edit-email">Email</label>
+            <div class="input-wrapper">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="admin-edit-email" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="admin-edit-country">Country</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🌐</span>
+              <input type="text" id="admin-edit-country" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2" style="margin-bottom: 15px;">
+          <div class="form-group">
+            <label for="admin-edit-state">State</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🏛️</span>
+              <input type="text" id="admin-edit-state" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="admin-edit-district">District</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🗺️</span>
+              <input type="text" id="admin-edit-district" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2" style="margin-bottom: 20px;">
+          <div class="form-group">
+            <label for="admin-edit-mandal">Mandal</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🏡</span>
+              <input type="text" id="admin-edit-mandal" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="admin-edit-village">Village</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📍</span>
+              <input type="text" id="admin-edit-village" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-modal-footer">
+          <button type="submit" class="btn-primary" id="admin-edit-save">Save Changes</button>
+          <button type="button" class="btn-secondary" id="admin-edit-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= TOAST SYSTEM ================= -->
+  <div class="toast-msg" id="app-toast">Successfully Completed!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
